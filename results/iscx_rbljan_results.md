@@ -14,15 +14,17 @@ Split train/val/test: 68751 / 8594 / 8594.
 Training: early stopping at epoch 15 (patience 5 on val macro F1).
 Val acc rose 0.9664 (epoch 1) to 0.9989 (epoch 10, best).
 
-TEST (8,594 packets): accuracy 0.9995
-class  precision  recall  f1     support
-0 Chat     1.0000  1.0000  1.0000   1329
-1 Email    1.0000  0.9992  0.9996   1265
-2 File     0.9985  1.0000  0.9993   2000
-4 Stream   0.9995  0.9985  0.9990   2000
-5 VoIP     1.0000  1.0000  1.0000   2000
-macro avg  P 0.9996  R 0.9995  F1 0.9996
-weighted   P 0.9995  R 0.9995  F1 0.9995
+TEST (8,594 packets): accuracy **0.9995**
+
+| Class | Precision | Recall | F1 | Support |
+|---|---|---|---|---|
+| Chat | 1.0000 | 1.0000 | 1.0000 | 1329 |
+| Email | 1.0000 | 0.9992 | 0.9996 | 1265 |
+| File | 0.9985 | 1.0000 | 0.9993 | 2000 |
+| Streaming | 0.9995 | 0.9985 | 0.9990 | 2000 |
+| VoIP | 1.0000 | 1.0000 | 1.0000 | 2000 |
+| macro avg | 0.9996 | 0.9995 | 0.9996 | 8594 |
+| weighted avg | 0.9995 | 0.9995 | 0.9995 | 8594 |
 
 Honest framing for the report: this is PACKET-level classification with a
 random packet split, so packets from the same original sessions appear in

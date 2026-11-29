@@ -36,7 +36,30 @@ Zero classes at flow level: BitTorrent (1 train sample), Facetime (0 train sampl
 ## PACKET level (1185 = 79 flows x 15 packets)
 accuracy 0.8608; macro avg P 0.7707 R 0.6988 F1 0.7131; weighted avg P 0.8468 R 0.8608 F1 0.8445
 
-Per class (precision / recall / f1 / support): 0 BitTorrent 0.0000/0.0000/0.0000/15; 1 Facetime 0.0000/0.0000/0.0000/15; 2 FTP 0.9868/1.0000/0.9934/75; 3 Gmail 0.3846/0.3333/0.3571/15; 4 MySQL 0.9375/1.0000/0.9677/45; 5 Outlook 0.3333/0.2667/0.2963/15; 6 Skype 1.0000/0.1333/0.2353/15; 7 SMB 0.7961/0.9939/0.8841/165; 8 Weibo 0.8571/0.9429/0.8980/210; 9 WorldOfWarcraft 1.0000/0.9667/0.9831/30; 10 Cridex 0.9783/1.0000/0.9890/90; 11 Geodo 1.0000/1.0000/1.0000/45; 12 Htbot 0.8043/0.8222/0.8132/45; 13 Miuref 1.0000/0.7000/0.8235/30; 14 Neris 0.7701/0.7444/0.7571/90; 15 Nsis-ay 0.9259/0.6667/0.7752/75; 16 Shifu 0.9474/1.0000/0.9730/90; 17 Tinba 1.0000/0.8000/0.8889/15; 18 Virut 0.6923/0.8400/0.7590/75; 19 Zeus 1.0000/0.7667/0.8679/30.
+| Class | Precision | Recall | F1 | Support |
+|---|---|---|---|---|
+| BitTorrent | 0.0000 | 0.0000 | 0.0000 | 15 |
+| Facetime | 0.0000 | 0.0000 | 0.0000 | 15 |
+| FTP | 0.9868 | 1.0000 | 0.9934 | 75 |
+| Gmail | 0.3846 | 0.3333 | 0.3571 | 15 |
+| MySQL | 0.9375 | 1.0000 | 0.9677 | 45 |
+| Outlook | 0.3333 | 0.2667 | 0.2963 | 15 |
+| Skype | 1.0000 | 0.1333 | 0.2353 | 15 |
+| SMB | 0.7961 | 0.9939 | 0.8841 | 165 |
+| Weibo | 0.8571 | 0.9429 | 0.8980 | 210 |
+| WorldOfWarcraft | 1.0000 | 0.9667 | 0.9831 | 30 |
+| Cridex | 0.9783 | 1.0000 | 0.9890 | 90 |
+| Geodo | 1.0000 | 1.0000 | 1.0000 | 45 |
+| Htbot | 0.8043 | 0.8222 | 0.8132 | 45 |
+| Miuref | 1.0000 | 0.7000 | 0.8235 | 30 |
+| Neris | 0.7701 | 0.7444 | 0.7571 | 90 |
+| Nsis-ay | 0.9259 | 0.6667 | 0.7752 | 75 |
+| Shifu | 0.9474 | 1.0000 | 0.9730 | 90 |
+| Tinba | 1.0000 | 0.8000 | 0.8889 | 15 |
+| Virut | 0.6923 | 0.8400 | 0.7590 | 75 |
+| Zeus | 1.0000 | 0.7667 | 0.8679 | 30 |
+| macro avg | 0.7707 | 0.6988 | 0.7131 | 1185 |
+| weighted avg | 0.8468 | 0.8608 | 0.8445 | 1185 |
 
 ## Checkpoint
 bit_and_normal_ustc_multimodal_Hetero_1_4_batch_exp_train.pth, 781,972,633 bytes, backed up with train_ustc.log (249,818 bytes) and test_ustc.log (6,986 bytes) to Drive VPN-PCAPS/ustc_training_backup/res_ustc_tfc/, VERIFIED after flush_and_unmount + remount (listing seen 2026-11-29 17:25 PKT).
