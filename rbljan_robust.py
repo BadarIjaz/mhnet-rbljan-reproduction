@@ -141,11 +141,13 @@ def draw_inserts(gen_out, batch_size, device, generator=None):
     bytes. Returns a list of long tensors, one insert per sample."""
     inserts = []
     for i in range(batch_size):
-        s = int(torch.randint(1, MAX_INSERT + 1, (1,),
+        s = int(torch.randint(1, MAX_INSERT + 1, (1,), device=device,
                               generator=generator).item())
-        p = float(torch.rand(1, generator=generator).item())
+        p = float(torch.rand(1, device=device,
+                             generator=generator).item())
         if gen_out is not None and p < 0.5:
             start = int(torch.randint(0, PACKET_LEN - s + 1, (1,),
+                                      device=device,
                                       generator=generator).item())
             inserts.append(torch.round(
                 gen_out[i, start:start + s]).long())
@@ -230,11 +232,13 @@ def generator_step(model, gen, gen_opt, header, payload, labels,
     base_emb = model.payload_part.byte_embedding(payload)
     rows = []
     for i in range(header.size(0)):
-        s = int(torch.randint(1, MAX_INSERT + 1, (1,),
+        s = int(torch.randint(1, MAX_INSERT + 1, (1,), device=device,
                               generator=gen_torch_rng).item())
-        p = float(torch.rand(1, generator=gen_torch_rng).item())
+        p = float(torch.rand(1, device=device,
+                             generator=gen_torch_rng).item())
         if p < 0.5:
             start = int(torch.randint(0, PACKET_LEN - s + 1, (1,),
+                                      device=device,
                                       generator=gen_torch_rng).item())
             vals = gen_out[i, start:start + s]
             lo = torch.clamp(torch.floor(vals), 0, 255).long()
@@ -375,6 +379,12 @@ def train(args):
             if gen is not None:
                 best_gen_state = {k: v.cpu().clone() for k, v
                                   in gen.state_dict().items()}
+            # Checkpoint on every improvement, so a dead session
+            # never loses the best model found so far.
+            torch.save(best_state, args.out + "_model.pth")
+            if best_gen_state is not None:
+                torch.save(best_gen_state,
+                           args.out + "_generator.pth")
         else:
             patience += 1
             if patience >= 5:
