@@ -329,10 +329,15 @@ def train(args):
     for epoch in range(args.epochs):
         model.train()
         total_loss, total_adv = 0.0, 0.0
-        for header, payload, label in train_loader:
+        for batch_idx, (header, payload, label) in enumerate(
+                train_loader):
             header, payload, label = (header.to(device),
                                       payload.to(device),
                                       label.to(device))
+            if batch_idx % 100 == 0:
+                print("epoch {} batch {}/{} running".format(
+                    epoch + 1, batch_idx, len(train_loader)),
+                    flush=True)
             # 1) classifier update on the real packets
             loss = classifier_loss(model, focal, ce, header, payload,
                                    label, num_classes, device)
