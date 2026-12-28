@@ -5,9 +5,9 @@ Muhammad Badar Ijaz, December 2026
 
 ## 1. Task and protocol
 
-Professor Xi Xiao asked whether subgraphs (3) USTC-TFC and (4) ISCX-VPN of
+This report examines whether subgraphs (3) USTC-TFC and (4) ISCX-VPN of
 Figure 5 in the RBLJAN paper (IEEE TDSC, 2025) can be reproduced
-experimentally. Figure 5 measures robustness: uniformly random bytes of
+experimentally, as part of independent research on adversarial robustness of encrypted traffic classification models. Figure 5 measures robustness: uniformly random bytes of
 lengths 0, 25, 50, ..., 500 are inserted between the header and the payload
 of each test packet, and accuracy is plotted against the injected length.
 The packet format follows the paper: header unified to 50 bytes, payload to
