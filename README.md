@@ -1,5 +1,7 @@
 # MH-Net and RBLJAN Reproduction on ISCX-VPN and USTC-TFC2016
 
+Independent research on adversarial robustness of encrypted traffic classification models.
+
 Reproduction of two published encrypted-traffic classification methods on two public datasets, with accuracy and precision measured on held-out test data.
 
 - MH-Net: "Revolutionizing Encrypted Traffic Classification with MH-Net: A Multi-View Heterogeneous Graph Model", AAAI 2025. Official code: https://github.com/ViktorAxelsen/MH-Net
@@ -35,7 +37,5 @@ Python 3.8, PyTorch 1.12.1, DGL 1.1.1, CUDA 11.3, Tesla T4 GPU. MH-Net was run w
 
 ## Data
 
-- ISCX VPN-nonVPN 2016 (University of New Brunswick, Canadian Institute for Cybersecurity)
+- ISCX VPN-nonVPN 2016 (public dataset)
 - USTC-TFC2016. The converted 9,000-packet pieces and the preprocessing outputs are stored at https://www.kaggle.com/datasets/ibadrii/ustc-tfc-mhnet-working
-
-Author: Muhammad Badar Ijaz
