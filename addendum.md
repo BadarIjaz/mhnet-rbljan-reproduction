@@ -1,16 +1,16 @@
 # Improvement Round: Raising MH-Net Accuracy Above 97%
 
 Author: Muhammad Badar Ijaz
-Prepared for: Professor Xi Xiao, Tsinghua Shenzhen International Graduate School (SIGS)
+Independent research on adversarial robustness of encrypted traffic classification models.
 Date: 2 December 2026
 
 ## Abstract
 
-This addendum reports the improvement round that followed the reproduction report of 29 November 2026. Asked whether the accuracy could be raised above 97%, I changed one thing: the data volume per class. Both datasets were prepared again with finer slicing (3,000-packet pieces instead of 9,000), which gives the flow-level method roughly three times as many flows per class, and RBLJAN was rerun on USTC-TFC2016 with a wider sample and a higher per-class cap. The methods, the authors' settings, the split rule and the test method were not changed. MH-Net flow accuracy rose from 0.9444 to **0.9818** on ISCX-VPN (165 test flows) and from 0.8861 to **0.9706** on USTC-TFC2016 (204 test flows), so both flow-level results are now above 97%. RBLJAN on USTC-TFC2016 rose from 0.9103 to **0.9320** (36,800 test packets). RBLJAN on ISCX-VPN was not rerun; it was already at 0.9995.
+This addendum reports the improvement round that followed the reproduction report of 29 November 2026. This addendum examines whether accuracy can be raised above 97% and evaluates robustness. To test this, I changed one thing: the data volume per class. Both datasets were prepared again with finer slicing (3,000-packet pieces instead of 9,000), which gives the flow-level method roughly three times as many flows per class, and RBLJAN was rerun on USTC-TFC2016 with a wider sample and a higher per-class cap. The methods, the authors' settings, the split rule and the test method were not changed. MH-Net flow accuracy rose from 0.9444 to **0.9818** on ISCX-VPN (165 test flows) and from 0.8861 to **0.9706** on USTC-TFC2016 (204 test flows), so both flow-level results are now above 97%. RBLJAN on USTC-TFC2016 rose from 0.9103 to **0.9320** (36,800 test packets). RBLJAN on ISCX-VPN was not rerun; it was already at 0.9995.
 
-## 1. What was asked, and the plan
+## 1. Research question and plan
 
-On 30 November 2026, Professor Xi Xiao asked whether the accuracy could be raised above 97%. The three results below that line were the two MH-Net flow-level scores (0.9444 and 0.8861) and, at packet level, RBLJAN on USTC-TFC2016 (0.9103). The round 1 errors were not spread evenly: they sat in the classes with very few training flows, while the training accuracy on ISCX-VPN had already reached 1.000, which showed that the models fit the data they were given and that the amount of data per class was the limit. The plan was therefore to give both methods more samples per class, by slicing the traffic into smaller pieces, and to rerun RBLJAN on USTC-TFC2016 on more data. Everything else stayed exactly as in round 1.
+This round examines whether the accuracy can be raised above 97%. The three results below that line were the two MH-Net flow-level scores (0.9444 and 0.8861) and, at packet level, RBLJAN on USTC-TFC2016 (0.9103). The round 1 errors were not spread evenly: they sat in the classes with very few training flows, while the training accuracy on ISCX-VPN had already reached 1.000, which showed that the models fit the data they were given and that the amount of data per class was the limit. The plan was therefore to give both methods more samples per class, by slicing the traffic into smaller pieces, and to rerun RBLJAN on USTC-TFC2016 on more data. Everything else stayed exactly as in round 1.
 
 ## 2. What changed
 
