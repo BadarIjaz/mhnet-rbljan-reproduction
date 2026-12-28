@@ -1,7 +1,7 @@
 # Reproducing MH-Net and RBLJAN on ISCX-VPN and USTC-TFC2016
 
 Author: Muhammad Badar Ijaz
-Prepared for: Professor Xi Xiao, Tsinghua Shenzhen International Graduate School (SIGS)
+Independent research on adversarial robustness of encrypted traffic classification models.
 Date: 29 November 2026
 
 ## Abstract
@@ -10,9 +10,9 @@ This report presents a reproduction of two published encrypted-traffic classific
 
 ## 1. Introduction
 
-### 1.1 Task and scope
+### 1.1 Research scope
 
-The task, received on 25 November 2026, was to run the methods of two papers, MH-Net and RBLJAN, on two datasets, ISCX-VPN and USTC-TFC2016, and to test their accuracy and precision. This report documents the environment, the data preparation, the experimental setup, and the verified results of the four runs, together with the limitations that a reader should keep in mind when interpreting the numbers.
+This independent research, started on 25 November 2026, runs the methods of two papers, MH-Net and RBLJAN, on two datasets, ISCX-VPN and USTC-TFC2016, and to test their accuracy and precision. This report documents the environment, the data preparation, the experimental setup, and the verified results of the four runs, together with the limitations that a reader should keep in mind when interpreting the numbers.
 
 ### 1.2 Methods under test
 
